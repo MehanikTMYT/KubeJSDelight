@@ -1,136 +1,35 @@
 plugins {
-    id 'base'
-    id 'java'
-    id 'maven-publish'
-    id 'net.neoforged.moddev' version "2.0.10-beta"
+    id 'java-library'
+    id 'net.neoforged.gradle.userdev' version '7.1.38'
 }
 
-ext.ENV = System.getenv()
-
-version = "1.1.6"
-group = "qinomed"
-base.archivesBaseName = "kubejsdelight"
-
-neoForge {
-    version = project.neoforge_version
-
-    runs {
-        configureEach {
-            logLevel = org.slf4j.event.Level.INFO
-        }
-
-        client {
-            client()
-
-            if (ENV.MC_CLIENT_ARGS) {
-                programArguments.addAll(ENV.MC_CLIENT_ARGS.split(' '))
-            }
-
-            jvmArguments.addAll("-XX:+IgnoreUnrecognizedVMOptions", "-XX:+AllowEnhancedClassRedefinition")
-            gameDirectory = file 'run'
-        }
-
-        server {
-            server()
-            programArgument("--nogui")
-            gameDirectory = file 'run_server'
-        }
-    }
-
-    mods {
-        kubejsdelight {
-            sourceSet sourceSets.main
-        }
-    }
-}
-
-compileJava {
-    options.encoding = "UTF-8"
-    options.release.set(21)
-}
-
-java {
-    sourceCompatibility = targetCompatibility = '21'
-    withSourcesJar()
-}
+version = mod_version
+group = 'qinomed.kubejsdelight'
+base { archivesName = 'kubejsdelight' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 repositories {
-    mavenLocal()
+    maven {
+        name = 'Latvian'
+        url = 'https://maven.latvian.dev/releases'
+        content { includeGroup 'dev.latvian.mods'; includeGroup 'dev.latvian.apps' }
+    }
     mavenCentral()
-
-    maven {
-        url "https://maven.neoforged.net/releases"
-    }
-
-    maven {
-        name = 'ParchmentMC'
-        url = 'https://maven.parchmentmc.org'
-        content {
-            includeGroup "org.parchmentmc.data"
-        }
-    }
-
-    maven {
-        url "https://maven.latvian.dev/releases"
-        content {
-            includeGroup "dev.latvian.mods"
-            includeGroup "dev.latvian.apps"
-        }
-    }
-
-    maven {
-        url 'https://jitpack.io'
-        content {
-            includeGroup "com.github.rtyley"
-        }
-    }
-
-    maven {
-        url "https://cursemaven.com"
-        content {
-            includeGroup "curse.maven"
-        }
-    }
 }
 
 dependencies {
-    api("dev.latvian.mods:kubejs-neoforge:${project.kubejs_version}")
-
-    implementation "curse.maven:farmers-delight-398521:${project.fd_version_cf}"
-    implementation "curse.maven:jei-238222:7057366"
+    implementation "net.neoforged:neoforge:${neo_version}"
+    // fleet 26.1.2: KubeJS 8 (pulls Rhino); FD from the official 26.1.2 jar
+    compileOnly "dev.latvian.mods:kubejs-neoforge:${kubejs_version}"
+    compileOnly files(fd_jar)
 }
 
-processResources {
-    def toReplace = [
-            "version"         : project.version,
-            "kubejs_version"  : project.kubejs_version,
-            "fd_version"      : project.fd_version,
-    ]
-
-    println("[Process Resources] Replacing properties in resources: " + toReplace)
-
-    inputs.properties toReplace
-    filesMatching("META-INF/neoforge.mods.toml") {
-        expand toReplace
-    }
+tasks.withType(ProcessResources).configureEach {
+    var props = [version: mod_version, kubejs_version_range: kubejs_version_range, fd_version_range: fd_version_range,
+                 neo_version_range: neo_version_range, loader_version_range: loader_version_range,
+                 minecraft_version_range: minecraft_version_range]
+    inputs.properties props
+    filesMatching(['META-INF/neoforge.mods.toml']) { expand props }
 }
 
-jar {
-    manifest {
-        attributes([
-                "Specification-Title"     : "kubejsdelight",
-                "Specification-Vendor"    : "QinomeD",
-                "Specification-Version"   : "1",
-                "Implementation-Title"    : project.name,
-                "Implementation-Version"  : version,
-                "Implementation-Vendor"   : "QinomeD",
-                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
-        ])
-    }
-}
-
-afterEvaluate {
-    tasks.withType(JavaCompile) {
-        options.compilerArgs << "-Xmaxerrs" << "1000"
-    }
-}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

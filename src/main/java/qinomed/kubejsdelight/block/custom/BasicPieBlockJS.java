@@ -10,7 +10,7 @@ public class BasicPieBlockJS extends PieBlock {
     protected final int bites;
 
     public BasicPieBlockJS(PieBlockBuilder builder) {
-        super(builder.createProperties(), () -> BuiltInRegistries.ITEM.get(builder.sliceItem));
+        super(builder.createProperties(), () -> BuiltInRegistries.ITEM.getValue(builder.sliceItem));
         bites = builder.bites;
     }
 

@@ -1,7 +1,7 @@
 package qinomed.kubejsdelight.block.custom;
 
 import dev.latvian.mods.kubejs.block.BlockBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import vectorwing.farmersdelight.common.block.FeastBlock;
@@ -11,13 +11,13 @@ import java.util.List;
 
 public class FeastBlockBuilder extends BlockBuilder {
     public transient boolean hasLeftovers;
-    public transient List<ResourceLocation> servingsList;
+    public transient List<Identifier> servingsList;
     public transient int servings;
     public transient IntegerProperty SERVINGS;
 
-    public FeastBlockBuilder(ResourceLocation i) {
+    public FeastBlockBuilder(Identifier i) {
         super(i);
-        this.servingsList = List.of(ResourceLocation.parse("minecraft:air"));
+        this.servingsList = List.of(Identifier.parse("minecraft:air"));
         this.servings = 4;
         this.hasLeftovers = false;
         blockStateProperties.add(FeastBlock.FACING);
@@ -30,7 +30,7 @@ public class FeastBlockBuilder extends BlockBuilder {
         return this;
     }
 
-    public FeastBlockBuilder servingItems(ResourceLocation[] locations) {
+    public FeastBlockBuilder servingItems(Identifier[] locations) {
         this.servingsList = Arrays.asList(locations);
         return this;
     }

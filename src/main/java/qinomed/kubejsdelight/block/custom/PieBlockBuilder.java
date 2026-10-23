@@ -1,20 +1,20 @@
 package qinomed.kubejsdelight.block.custom;
 
 import dev.latvian.mods.kubejs.block.BlockBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 
 public class PieBlockBuilder extends BlockBuilder {
-    public transient ResourceLocation sliceItem;
+    public transient Identifier sliceItem;
     public transient int bites;
 
-    public PieBlockBuilder(ResourceLocation i) {
+    public PieBlockBuilder(Identifier i) {
         super(i);
-        sliceItem = ResourceLocation.parse("minecraft:air");
+        sliceItem = Identifier.parse("minecraft:air");
         bites = 4;
     }
 
-    public PieBlockBuilder sliceItem(ResourceLocation s) {
+    public PieBlockBuilder sliceItem(Identifier s) {
         this.sliceItem = s;
         return this;
     }

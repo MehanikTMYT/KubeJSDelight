@@ -23,7 +23,7 @@ public interface ChanceResultWrapper {
             o = w.unwrap();
         }
 
-        if (o == null || o == ItemStack.EMPTY || o == Items.AIR || o == Ingredient.EMPTY) {
+        if (o == null || o == ItemStack.EMPTY || o == Items.AIR) {
             return new ChanceResult(ItemStack.EMPTY, 0);
         }
 

@@ -5,7 +5,7 @@ import dev.latvian.mods.kubejs.block.KubeJSBlockProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -23,11 +23,11 @@ import java.util.function.Supplier;
 
 public class BasicFeastBlockJS extends FeastBlock {
     private int servings;
-    public List<ResourceLocation> servingsList;
+    public List<Identifier> servingsList;
     public VoxelShape shape;
 
-    public BasicFeastBlockJS(FeastBlockBuilder builder, int servings, List<ResourceLocation> servingsList) {
-        super(builder.createProperties(), () -> BuiltInRegistries.ITEM.get(builder.servingsList.get(0)), builder.hasLeftovers);
+    public BasicFeastBlockJS(FeastBlockBuilder builder, int servings, List<Identifier> servingsList) {
+        super(builder.createProperties(), () -> BuiltInRegistries.ITEM.getValue(builder.servingsList.get(0)), builder.hasLeftovers);
         this.servings = servings;
         this.servingsList = servingsList;
         shape = BlockBuilder.createShape(builder.customShape);
@@ -72,8 +72,8 @@ public class BasicFeastBlockJS extends FeastBlock {
     public ItemStack getServingItem(BlockState state) {
         int serving = this.getMaxServings() - state.getValue(this.getServingsProperty());
         if (serving > this.servingsList.size() - 1)
-            return new ItemStack(BuiltInRegistries.ITEM.get(this.servingsList.get(this.servingsList.size()-1)));
+            return new ItemStack(BuiltInRegistries.ITEM.getValue(this.servingsList.get(this.servingsList.size()-1)));
         else
-            return new ItemStack(BuiltInRegistries.ITEM.get(this.servingsList.get(serving)));
+            return new ItemStack(BuiltInRegistries.ITEM.getValue(this.servingsList.get(serving)));
     }
 }

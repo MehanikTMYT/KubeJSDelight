@@ -7,7 +7,7 @@ import dev.latvian.mods.kubejs.registry.BuilderTypeRegistry;
 import dev.latvian.mods.kubejs.script.BindingRegistry;
 import dev.latvian.mods.kubejs.script.TypeWrapperRegistry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import qinomed.kubejsdelight.block.custom.FeastBlockBuilder;
 import qinomed.kubejsdelight.item.custom.KnifeItemBuilder;
 import qinomed.kubejsdelight.block.custom.PieBlockBuilder;
@@ -22,27 +22,27 @@ import vectorwing.farmersdelight.common.crafting.ingredient.ChanceResult;
 public class KubeJSDelightPlugin implements KubeJSPlugin {
     @Override
     public void registerRecipeSchemas(RecipeSchemaRegistry registry) {
-        registry.register(ResourceLocation.parse("farmersdelight:cutting"), CuttingRecipeJS.SCHEMA);
-        registry.register(ResourceLocation.parse("farmersdelight:cooking"), CookingRecipeJS.SCHEMA);
+        registry.register(Identifier.parse("farmersdelight:cutting"), CuttingRecipeJS.SCHEMA);
+        registry.register(Identifier.parse("farmersdelight:cooking"), CookingRecipeJS.SCHEMA);
     }
 
     @Override
     public void registerBuilderTypes(BuilderTypeRegistry registry) {
         registry.of(Registries.BLOCK, reg -> {
-            reg.add(ResourceLocation.parse("farmersdelight:pie"), PieBlockBuilder.class, PieBlockBuilder::new);
-            reg.add(ResourceLocation.parse("farmersdelight:feast"), FeastBlockBuilder.class, FeastBlockBuilder::new);
+            reg.add(Identifier.parse("farmersdelight:pie"), PieBlockBuilder.class, PieBlockBuilder::new);
+            reg.add(Identifier.parse("farmersdelight:feast"), FeastBlockBuilder.class, FeastBlockBuilder::new);
         });
 
         registry.of(Registries.ITEM, reg -> {
-            reg.add(ResourceLocation.parse("farmersdelight:knife"), KnifeItemBuilder.class, KnifeItemBuilder::new);
+            reg.add(Identifier.parse("farmersdelight:knife"), KnifeItemBuilder.class, KnifeItemBuilder::new);
         });
     }
 
     @Override
     public void registerRecipeComponents(RecipeComponentTypeRegistry registry) {
-        registry.register(ChanceResultComponent.CHANCE_RESULT);
-        registry.register(SoundEventComponent.SOUND);
-        registry.register(FDRecipeBookTabComponent.RECIPE_BOOK_TAB_COMPONENT);
+        registry.unit(ChanceResultComponent.TYPE, ChanceResultComponent.CHANCE_RESULT);
+        registry.unit(SoundEventComponent.TYPE, SoundEventComponent.SOUND);
+        registry.unit(FDRecipeBookTabComponent.TYPE, FDRecipeBookTabComponent.RECIPE_BOOK_TAB_COMPONENT);
     }
 
     @Override
